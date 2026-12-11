@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · Claviculário</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-pagina">
+  <div class="login-caixa">
+    <div class="marca" id="marca"></div>
+    <form class="cartao" id="form" autocomplete="on">
+      <div class="campo"><label for="login">Usuário</label><input type="text" id="login" name="login" autocomplete="username" autocapitalize="none" required autofocus></div>
+      <div class="campo"><label for="senha">Senha</label><input type="password" id="senha" name="senha" autocomplete="current-password" required></div>
+      <p class="erro" id="erro" role="alert"></p>
+      <button class="btn principal" type="submit" id="entrar">Entrar</button>
+    </form>
+    <p class="login-extra"><a href="/">Ver o painel sem entrar</a></p>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

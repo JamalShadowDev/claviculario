@@ -1,0 +1,162 @@
+/* Claviculário - painel. Sem fontes externas: funciona na rede local sem internet. */
+:root {
+  --papel: #eceff3;
+  --superficie: #ffffff;
+  --tinta: #16233b;
+  --tinta-2: #55627a;
+  --linha: #d3d9e2;
+  --quadro: #1d2c47;
+  --quadro-2: #26385a;
+  --no-lugar: #0f766e;
+  --no-lugar-bg: #e3f3f0;
+  --fora: #b3263e;
+  --fora-bg: #fbe9ec;
+  --latao: #b07d12;
+  --aviso-bg: #fff4d6;
+  --raio: 10px;
+  --sombra: 0 1px 2px rgba(22, 35, 59, .08), 0 6px 18px rgba(22, 35, 59, .07);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #0f1726; --superficie: #17233a; --tinta: #e8edf6; --tinta-2: #9aa8c2; --linha: #2b3a57;
+    --quadro: #0a111f; --quadro-2: #1a2943; --no-lugar: #4fd1bf; --no-lugar-bg: #11302f;
+    --fora: #ff7a8f; --fora-bg: #3a1a24; --latao: #e5b24a; --aviso-bg: #3a2f12;
+    --sombra: 0 1px 2px rgba(0,0,0,.4);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; } h3 { font-size: 1rem; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--latao); outline-offset: 2px; border-radius: 4px; }
+.oculto { display: none !important; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- topo ---------- */
+.topo { background: var(--quadro); color: #f1f4fa; }
+.topo-in { max-width: 1180px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 20px; min-height: 58px; flex-wrap: wrap; }
+.marca { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 10px 0; }
+.marca svg { width: 26px; height: 26px; color: var(--latao); }
+.nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+.nav a { text-decoration: none; padding: 8px 12px; border-radius: 8px; color: #c4cee3; font-size: .95rem; }
+.nav a:hover { background: var(--quadro-2); color: #fff; }
+.nav a[aria-current="page"] { background: var(--quadro-2); color: #fff; box-shadow: inset 0 -2px 0 var(--latao); }
+.usuario { display: flex; align-items: center; gap: 10px; font-size: .9rem; color: #c4cee3; }
+.usuario button, .usuario a { background: transparent; border: 1px solid #50628a; color: #e4eaf6; padding: 6px 12px; border-radius: 8px; cursor: pointer; text-decoration: none; font-size: .9rem; }
+.usuario button:hover, .usuario a:hover { background: var(--quadro-2); }
+
+/* ---------- estrutura ---------- */
+main { max-width: 1180px; margin: 0 auto; padding: 22px 16px 60px; }
+.cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.cabeca p { margin: 4px 0 0; color: var(--tinta-2); }
+.cartao { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); padding: 18px; }
+.cartao + .cartao { margin-top: 16px; }
+.grade-2 { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .grade-2 { grid-template-columns: 1fr; } }
+
+/* ---------- botões e campos ---------- */
+.btn { border: 1px solid var(--linha); background: var(--superficie); padding: 8px 14px; border-radius: 8px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--tinta-2); }
+.btn.principal { background: var(--quadro); border-color: var(--quadro); color: #fff; }
+.btn.principal:hover { background: var(--quadro-2); }
+.btn.perigo { color: var(--fora); border-color: var(--fora); background: transparent; }
+.btn.pequeno { min-height: 32px; padding: 3px 10px; font-size: .9rem; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+.campo { margin-bottom: 14px; }
+input[type=text], input[type=password], input[type=date], input[type=search], select {
+  width: 100%; padding: 9px 11px; border: 1px solid var(--linha); border-radius: 8px; background: var(--superficie); min-height: 40px;
+}
+.dica { color: var(--tinta-2); font-size: .85rem; margin-top: 4px; }
+.erro { color: var(--fora); font-size: .92rem; min-height: 1.3em; margin: 6px 0 0; }
+.linha-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.linha-form .campo { margin-bottom: 0; flex: 1 1 150px; }
+
+/* ---------- barra de situação ---------- */
+.situacao { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-bottom: 16px; padding: 12px 16px; }
+.sit { display: flex; align-items: center; gap: 8px; font-size: .95rem; }
+.bolinha { width: 10px; height: 10px; border-radius: 50%; background: var(--tinta-2); flex: none; }
+.bolinha.ok { background: var(--no-lugar); } .bolinha.ruim { background: var(--fora); } .bolinha.alerta { background: var(--latao); }
+.aviso { background: var(--aviso-bg); border: 1px solid var(--latao); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+
+/* ---------- quadro de chaves ---------- */
+.quadro { background: var(--quadro); border-radius: 14px; padding: 18px; box-shadow: var(--sombra); }
+.quadro-titulo { color: #c4cee3; display: flex; justify-content: space-between; margin: 0 2px 14px; font-size: .92rem; flex-wrap: wrap; gap: 6px; }
+.chaves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 820px) { .chaves { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .chaves { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .quadro { padding: 12px; } }
+
+.gancho { position: relative; min-height: 132px; border-radius: 12px; padding: 30px 12px 10px; display: flex; flex-direction: column; justify-content: flex-end; }
+.gancho::before { /* o furo do chaveiro / o gancho */
+  content: ""; position: absolute; top: 10px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+}
+.nome { font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; line-height: 1.2; }
+.nome small { font-weight: 500; font-size: .75em; opacity: .75; white-space: nowrap; }
+.detalhe { font-size: .85rem; margin-top: 4px; }
+
+/* chave no lugar: o chaveiro está pendurado */
+.gancho.no-lugar { background: var(--no-lugar-bg); color: var(--tinta); border: 1px solid var(--no-lugar); border-bottom-width: 5px; }
+.gancho.no-lugar::before { border: 3px solid var(--no-lugar); background: var(--quadro); }
+.gancho.no-lugar .detalhe { color: var(--no-lugar); font-weight: 600; }
+/* chave fora: sobrou o gancho vazio, tracejado, com quem está com ela */
+.gancho.fora { background: transparent; color: #f6dfe3; border: 2px dashed #e07489; }
+.gancho.fora::before { background: #e07489; width: 8px; height: 8px; margin-left: -4px; top: 13px; }
+.gancho.fora .nome { opacity: .9; }
+.gancho.fora .detalhe { color: #ffc2cd; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .gancho.no-lugar { color: var(--tinta); } }
+.editar { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border-radius: 8px; border: 0; background: rgba(0,0,0,.08); cursor: pointer; display: grid; place-items: center; color: inherit; }
+.editar:hover { background: rgba(0,0,0,.2); } .gancho.fora .editar { background: rgba(255,255,255,.12); }
+.editar svg { width: 16px; height: 16px; }
+
+/* ---------- histórico ---------- */
+.historico { list-style: none; margin: 12px 0 0; padding: 0; max-height: 560px; overflow-y: auto; }
+.historico li { padding: 9px 10px 9px 12px; border-left: 4px solid var(--linha); margin-bottom: 6px; background: var(--papel); border-radius: 0 8px 8px 0; font-size: .92rem; }
+.historico li.retirada { border-left-color: var(--fora); background: var(--fora-bg); }
+.historico li.devolucao { border-left-color: var(--no-lugar); background: var(--no-lugar-bg); }
+.historico .quando { color: var(--tinta-2); font-size: .82rem; }
+.vazio { color: var(--tinta-2); padding: 18px 4px; }
+
+/* ---------- tabelas ---------- */
+.rolagem { overflow-x: auto; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--superficie); }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+th { background: var(--papel); font-weight: 600; white-space: nowrap; position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td.acoes { white-space: nowrap; text-align: right; }
+td.acoes .btn + .btn { margin-left: 6px; }
+.selo { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .8rem; font-weight: 600; }
+.selo.ok { background: var(--no-lugar-bg); color: var(--no-lugar); } .selo.ruim { background: var(--fora-bg); color: var(--fora); } .selo.neutro { background: var(--papel); color: var(--tinta-2); }
+.abas { display: flex; gap: 4px; border-bottom: 1px solid var(--linha); margin-bottom: 14px; flex-wrap: wrap; }
+.abas button { background: none; border: 0; padding: 10px 14px; cursor: pointer; color: var(--tinta-2); border-bottom: 3px solid transparent; }
+.abas button[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--latao); font-weight: 600; }
+.paginacao { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+
+/* ---------- leitura de cartão ---------- */
+.leitura { border: 2px dashed var(--latao); border-radius: var(--raio); padding: 16px; margin-bottom: 16px; background: var(--aviso-bg); }
+.uid { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 1.3rem; letter-spacing: .06em; font-weight: 700; }
+.pulsa { animation: pulsa 1.4s ease-in-out infinite; }
+@keyframes pulsa { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .pulsa { animation: none; } * { scroll-behavior: auto !important; } }
+
+/* ---------- diálogo e aviso flutuante ---------- */
+dialog { border: 1px solid var(--linha); border-radius: 14px; padding: 22px; width: min(440px, calc(100vw - 32px)); background: var(--superficie); color: var(--tinta); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+dialog::backdrop { background: rgba(10, 17, 31, .55); }
+dialog h2 { margin-bottom: 14px; }
+.dialogo-acoes { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--quadro); color: #fff; padding: 11px 18px; border-radius: 10px; box-shadow: var(--sombra); z-index: 50; max-width: calc(100vw - 32px); }
+.toast.erro { background: var(--fora); }
+
+/* ---------- login ---------- */
+.login-pagina { min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--quadro); }
+.login-caixa { width: min(400px, 100%); }
+.login-caixa .marca { color: #f1f4fa; font-size: 1.4rem; justify-content: center; margin-bottom: 8px; }
+.login-caixa .cartao { padding: 24px; }
+.login-caixa .btn { width: 100%; margin-top: 6px; }
+.login-extra { text-align: center; margin-top: 14px; color: #c4cee3; font-size: .92rem; }
+.login-extra a { color: #fff; }

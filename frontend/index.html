@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel · Claviculário</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <div class="cabeca">
+      <div><h1>Chaves dos laboratórios</h1><p id="resumo">Carregando…</p></div>
+    </div>
+
+    <div class="aviso oculto" id="aviso-rede" role="alert">Sem conexão com o servidor. Os dados abaixo podem estar desatualizados.</div>
+
+    <div class="cartao situacao" id="situacao" aria-live="polite">
+      <div class="sit"><span class="bolinha" id="b-arduino"></span><span id="t-arduino">Verificando o claviculário…</span></div>
+      <div class="sit"><span class="bolinha" id="b-porta"></span><span id="t-porta"></span></div>
+    </div>
+
+    <div class="grade-2">
+      <section class="quadro" aria-label="Quadro de chaves">
+        <div class="quadro-titulo"><span>Chaveiro pendurado = chave no lugar</span><span>Gancho vazio = chave fora</span></div>
+        <ul class="chaves" id="chaves"></ul>
+      </section>
+
+      <aside class="cartao" aria-labelledby="h-hist">
+        <h2 id="h-hist">Últimas movimentações</h2>
+        <div id="hist-aviso" class="vazio oculto">Entre para ver quem retirou e devolveu cada chave. <a href="/login.html">Entrar</a></div>
+        <ul class="historico" id="historico"></ul>
+      </aside>
+    </div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

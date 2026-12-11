@@ -1,0 +1,11 @@
+node_modules/
+.env
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+jwt.secret
+*.zip
+*.xlsm
+.DS_Store
+.vscode/

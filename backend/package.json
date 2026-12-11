@@ -1,0 +1,20 @@
+{
+  "name": "craviculario-backend",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Backend do claviculário: leitura serial do Arduino, banco SQLite e API do painel",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.3.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "serialport": "^12.0.0"
+  }
+}
